@@ -1,0 +1,30 @@
+%
+% shear parameters correlation
+% mon 04.11.22 
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%% nsteps - dtheta 
+
+
+expt =       [   0,  21,   0,  20,   23,   17,    24];
+nsteps =     [  50,  75, 100, 150,  150,  250,   300]; 
+dtheta =     [ 3.1, 4.2, 6.5, 9.7, 9.94, 16.8,  20.5]; 
+dtheta_err = [   0,   0,   0,   0, 0.05,    0,     0]; 
+usDelay =    [1600, 1600, 1600, 1600, 1600]
+
+figure; 
+errorbar(nsteps,dtheta,dtheta_err,'o-')
+xlim([0,350])
+ylim([0,25]); 
+xlabel('Number of steps')
+ylabel('\Delta\theta')
+
+
+
+%% linear fit from above data ^ 
+
+steps = 100; 
+shearAmp = 0.06885 * steps - 0.5476 
+
