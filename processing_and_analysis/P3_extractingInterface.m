@@ -32,36 +32,41 @@ rMin = 0.05;
 % if innerDyed = 1 means it is dyed
 innerDyed = 1; 
 
-fi_start = 150; % index of first frame to analyze for onset
-fi_end = 800; %800; % index of last frame to analyze for onset
-df = 1; 
+fi_start = 200; % index of first frame to analyze for onset
+fi_end = 600; %800; % index of last frame to analyze for onset
+df = 100; 
 
 frames = fi_start:df:fi_end; 
 
-
-PLOT = 0; 
+PLOT = 1; 
 SAVE = 1; % this will save data. If both plot & save = 1, it will also save the figures. 
+
 
 % To test defect ranges on one frame, set fi_start = fi_end = fi, then run
 % the code in this section while setting SAVE = 0 (so that it doesn't save)
-defectRanges = [2.67 4.13];
+%defectRanges = [2.67 4.13];
+defectRanges = [4.5,4.9];
 
 [fis,ts,Rs,~,~,intrfc_t2s,intrfc_r2s] = processInterfaceAllFrames(rMin,defectRanges,fi_start,fi_end,df,frame0,...
                                                                   d,innerDyed,expt,dataDirPath,dir0s,PLOT,SAVE);
+
+R = d/2; 
+intrfc_t2 = intrfc_t2s{1}; 
+intrfc_r2 = intrfc_r2s{1}; 
+figure;
+getFingerLength((R/pixelTomm),intrfc_t2,intrfc_r2,defectRanges,fi,0,0.2,0,0.3,expt,dataDirPath,SAVE,1);
+
+
+% this looks good! where is the tube? i imagine at the big dip? since
+% should be pretty far from the nubbin thing like 3pi/2?
+
+% % Save workspace variables (for reproducibility) 
+% save([dataDirPath,dirMATLAB,'matlab_interfaceProcessing_exp',expt,'_',char(datetime('now','Format','MMddyy')),'.mat'])
 % 
-% R = d/2; 
-% intrfc_t2 = intrfc_t2s{1}; 
-% intrfc_r2 = intrfc_r2s{1}; 
-% figure;
-% getFingerLength((R/pixelTomm),intrfc_t2,intrfc_r2,defectRanges,fi,0,0.2,0,0.3,expt,dataDirPath,SAVE,1);
-
-
-% Save workspace variables (for reproducibility) 
-save([dataDirPath,dirMATLAB,'matlab_interfaceProcessing_exp',expt,'_',char(datetime('now','Format','MMddyy')),'.mat'])
-
-save([dataDirPath,dirMATLAB,'interface_data.mat'],'fis','ts',...
-     'Rs','intrfc_t2s','intrfc_r2s', ...
-     'defectRanges','pixelTomm','frame0','rMin')
+% save([dataDirPath,dirMATLAB,'interface_data.mat'],'fis','ts',...
+%      'Rs','intrfc_t2s','intrfc_r2s', ...
+%      'defectRanges','pixelTomm','frame0','rMin')
+ 
 
 
 %%

@@ -15,7 +15,7 @@ addpath('centroid_functions');
 [dirAnalysis, dirCentroid, dirProsIntrfc, dirAnaIntrfc, dirLf,dirWvlngth,dirMATLAB,dirLfVarCent] = getSubDirectories(expt); 
 
 % x & y coordinates of approximate center
-xcent = 2195; 
+xcent = 3000; 
 ycent = 2406; 
 
 % size of cropped region (will be width = d & height = d) 
@@ -29,7 +29,7 @@ innerDyed = 1;
 SAVE = 1; 
 PLOT = 1; 
 %fics = 200; 
-fics = 150:300;
+fics = 85:5:200;
 
 % centroid_data = [fi, x_centroid, y_centroid, radius]  
 tic
@@ -49,7 +49,7 @@ SAVE = 1;
 Ron_noShear = 18.64;  % [mm]
 Ron_noShear_err = 1.94; % [mm]
 
-% bounds 
+% bounds (errorbar on onset radius +/-)
 RonNS_low = Ron_noShear - Ron_noShear_err; 
 RonNS_high = Ron_noShear + Ron_noShear_err; 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -120,10 +120,10 @@ legend('$v_r$','$v_r$ smoothed','$R_{on, no shear}$','FontSize', font_size,'Inte
 
 set(gca,'FontSize', font_size,'TickLabelInterpreter','latex');
 
-exportgraphics(gcf,[dataDirPath,dirAnalysis,'expt',expt,'_vr_vs_r.tif'],'Resolution',200)
+%exportgraphics(gcf,[dataDirPath,dirAnalysis,'expt',expt,'_vr_vs_r.tif'],'Resolution',200)
 
 vrData = [R_shifted', vr', vr_smooth'];
-writematrix(vrData,[dataDirPath,dirAnalysis,'exp',expt,'_vrData.csv']) 
+%writematrix(vrData,[dataDirPath,dirAnalysis,'exp',expt,'_vrData.csv']) 
 
 
 

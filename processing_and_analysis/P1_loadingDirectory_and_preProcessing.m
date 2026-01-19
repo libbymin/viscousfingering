@@ -32,6 +32,7 @@
 currentFolder = '/Administrator/Dropbox/Documents/UChicago/Research/Viscous fingering shear/MATLAB/wavelength_analysis/';
 
 
+
 addpath('natsortfiles');
 
 
@@ -71,17 +72,19 @@ disp(['Selected data directory: ', dataDirPath]);
 
 expt = '13-1'; 
 
-dataDir = '/Volumes/Pistachio/';
-exptDir = 'set 13 - O21_I18_b0.01''_exposure50kus/' str(exp13-1) '_122824_noshear_7mLmin';
+dataDir = '/Volumes/baklava/';
+exptDir = 'set1-o21-i18-exposure1196/experiment01-102025-2.5mLmin-0steps-0usDelay-10fps';
 
 
 
 dir0 =  dir([dataDir, exptDir]); % data dirctory (enclosing folder of expt)
 dir0s = natsortfiles(dir0); 
 
-anaysisDir = fullfile(dir0, [expt, ' - analysis']);
-mkdir(newDir);
-disp(['New directory created: ', newDir]);
+%anaysisDir = fullfile(dir0, [expt, ' - analysis']);
+analysisDir = fullfile([dir0, 'analysis']);
+
+%mkdir(newDir);
+%disp(['New directory created: ', newDir]);
 
 
 %%
@@ -98,7 +101,8 @@ disp(['New directory created: ', newDir]);
 %dataDirPath = '/Volumes/Pistachio/set 8 - stability phase diagram - O4I 10 and O14 I15/exp8-54_022123_7mLmin_150steps_3100usDelay_22fps';
 
 %%%%%%%%%%%% path if mac hard drive 
-dataDirPath = '/Volumes/Pistachio/set 13 - O21_I18_b0.01''_exposure50kus/exp13-1_122824_noshear_7mLmin';
+%dataDirPath = '/Volumes/Pistachio/set 13 - O21_I18_b0.01''_exposure50kus/exp13-1_122824_noshear_7mLmin';
+dataDirPath = '/Volumes/baklava/';
 
 %%%%%%%%%%%% path on grangular lab pc 
 %dataDirPath = 'C:/Users/Nagel Lab/Desktop/Samar/set 8 - dtheta vs q phase diagram - O4I 10/exp8-51_021423_7mLmin_130steps_1600usDelay_22fps';
@@ -112,27 +116,48 @@ dir0s = natsortfiles(dir0); % sorted data directory temporally (i downloaded thi
 % to select the first file from directory: 
 %dir0s(1).name % this output is a string 
 
-%%%%%%%%%%%%%%%%%%%%%%%% change me %%%%%%%%%%%%%%%%%%%%%%%%
-expt = '8-54'; 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% make new directories
+
+expt = '01-01';   % <-- change as needed
+dataDirPath = 'E:/set1-o21-i18-exposure1196/experiment01-102025-2.5mLmin-0steps-0usDelay-10fps';
+
+dir0 =  dir(dataDirPath); % data dirctory (enclosing folder of expt)
+dir0s = natsortfiles(dir0); % sorted data directory temporally (i downloaded this exchange file from internet) so that it's sorted like 1, 2, 3, as opposed to 1,10,11, ... 
 
 
-% analysis directory 
-dirAnalysis = ['/exp' expt ' - processing & analysis/'];
-dirCentroid = [dirAnalysis 'centroid/'];
-dirProsIntrfc = [dirAnalysis 'processed interface/'];
-dirAnaIntrfc = [dirAnalysis 'analyzed interface/'];
-dirLf = [dirAnalysis 'finger length & wavelength/'];
-dirLfVarCent = [dirAnalysis 'finger length & wavelength - variable centroid/'];
-dirWvlngth = [dirAnalysis 'fourier transform for wavelength/'];
-dirMATLAB = [dirAnalysis 'matlab data/'];
+% Define directory names
+dirAnalysis    = [dataDirPath '/exp' expt ' - processing & analysis/'];
+dirCentroid    = [dirAnalysis 'centroid/'];
+dirProsIntrfc  = [dirAnalysis 'processed interface/'];
+dirAnaIntrfc   = [dirAnalysis 'analyzed interface/'];
+dirLf          = [dirAnalysis 'finger length & wavelength/'];
+dirLfVarCent   = [dirAnalysis 'finger length & wavelength - variable centroid/'];
+dirWvlngth     = [dirAnalysis 'fourier transform for wavelength/'];
+dirMATLAB      = [dirAnalysis 'matlab data/'];
 
+% Put all directories into a cell array
+allDirs = {
+    dirCentroid
+    dirProsIntrfc
+    dirAnaIntrfc
+    dirLf
+    dirLfVarCent
+    dirWvlngth
+    dirMATLAB
+};
 
-save([dataDirPath dirMATLAB 'exp' expt '_exptDirectoriesData.mat'],'dataDirPath', ... 
-    'dir0','dir0s','dirAnalysis','dirProsIntrfc','dirWvlngth', ...
-    'dirCentroid','dirAnaIntrfc','dirLf','expt')
+% Create the main directory if it doesn't exist
+if ~exist(dirAnalysis, 'dir')
+    mkdir(dirAnalysis);
+end
 
-
+% Create directories if they do not exist
+for i = 1:numel(allDirs)
+    if ~exist(allDirs{i}, 'dir')
+        mkdir(allDirs{i});
+    end
+end
 
 %% 2- Load background image & one arbitrary late-stage image then dividing by background (adjust brightness factor if necessary)
 
@@ -146,11 +171,11 @@ f_bkrnd_idx = 40;
 %f0_idx = 0; % start frame of expt
 
 % frame period (1 frame captured every x seconds = frameT in ms)
-frameT = 1/22 * 1e3; %1/22 * 1e3; % [ms] 
+frameT = 1/20 * 1e3; %1/22 * 1e3; % [ms] 
 
 pixelTomm = 35.5; % 1mm = x pixels in experiment 
 
-fi = 150;  % arbitrary frame on which to test processing&analysis parameters, frame_i
+fi = 600;  % arbitrary frame on which to test processing&analysis parameters, frame_i
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
@@ -175,11 +200,11 @@ imgd = imadjust(img./bkrnd*brightnessFactor); % automatically adjusting contrast
 % Uncomment to show original (uncropped) image after background division 
 %imshow(imgd); 
 
-save([dataDirPath,dirMATLAB,'bkrndData.mat'],'f_bkrnd_idx','bkrnd_path','bkrnd','frameT','pixelTomm','brightnessFactor','dir0s')
+%save([dirMATLAB,'bkrndData.mat'],'f_bkrnd_idx','bkrnd_path','bkrnd','frameT','pixelTomm','brightnessFactor','dir0s')
 
 % x & y coordinates of approximate center
-xcent = 2295; 
-ycent = 2306; 
+xcent = 3000; 
+ycent = 2500; 
 
 % size of cropped region (will be width = d & height = d) 
 d = 4800; 

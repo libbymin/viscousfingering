@@ -30,7 +30,7 @@ load([dataDirPath,dirMATLAB,'interface_data.mat']);
 
 addpath('analysis_functions');
 
-fi = 700; 
+fi = 500; 
 
 intrfc_t2 = intrfc_t2s{fis == fi}; 
 intrfc_r2 = intrfc_r2s{fis == fi}; 
@@ -48,12 +48,12 @@ k_seg = k(k_seg0:k_segf);
 P1_seg = P1(k_seg0:k_segf); 
 
 
-SAVE = 0; 
+SAVE = 1; 
 PLOT = 1; 
 minProm = 0.3; 
 
 if PLOT == 1
-    h = figure('position', [-1500 500 1400 420]);
+    figure('position', [0 500 1400 420]);
 else
     h = figure('position', [70 500 1400 420],'Visible','off');
 end
@@ -72,8 +72,8 @@ Rfs = zeros(size(minProms));
 for i = 1:length(minProms)
     minProm = minProms(i);
     [Ri,Ro,Rf,Rf_err,locs,v_locs,proms] = getFingerLength(R/pixelTomm,intrfc_t2,intrfc_r2, ...
-        lambda_c,defectRanges,fi,t,lambda_c,lambda_err,minProm, ...
-        expt,dataDirPath,0,0);
+                                                defectRanges,fi,t,lambda_c,lambda_err,minProm, ...
+                                                expt,dataDirPath,0,1);
     Rfs(i) = Rf;
 end
 
@@ -163,7 +163,7 @@ PLOT = 0;
 SAVE = 0;
 
 if PLOT == 1
-    h = figure('position', [-1500 500 1400 420]);
+    h = figure('position', [0 500 1400 420]);
 else
     h = figure('position', [70 500 1400 420],'Visible','off');
 end
